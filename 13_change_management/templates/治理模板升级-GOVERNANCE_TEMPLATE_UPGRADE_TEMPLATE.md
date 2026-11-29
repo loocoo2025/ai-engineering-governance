@@ -167,9 +167,11 @@ git status --short
 
 ### Step 7 — 独立评审判定
 
-- 先按本项目当前有效的[保障策略第 5 节](../../00_project/governance/PROJECT_ASSURANCE_CADENCE_POLICY.md#5-正式-c04-的不可关闭触发事件)核对不可关闭触发项。命中任一项时，正式 C04 评审通过后才能采用。
-- 未命中强制触发项时，再检查目标 Manifest、当前项目 Profile 或 Human Project Owner 是否另有正式 C04 要求。
-- 需要时，正式 C04 只审累计 Delta、受影响 Owner、关键回归边界和升级证据。
+- 先按本项目当前有效的[保障策略第 5 节](../../00_project/governance/PROJECT_ASSURANCE_CADENCE_POLICY.md#5-正式-c04-的不可关闭触发事件)列出命中的强制 C04 触发项。
+- 再检查目标 Manifest、当前项目 Profile 和 Human Project Owner 各自适用的追加正式 C04 要求。无论是否命中强制触发项，都要检查并纳入适用的追加要求。
+- 所有适用的必需正式 C04 评审均通过后才能采用。任何必需结论缺失或未通过时，停止采用。
+- 按保障策略第 5 节合并评审时，须使用同一精确不可变 Target，判定标准兼容，评审范围明确。Review Record 须逐项说明各触发项和适用追加要求所需证据与接受条件如何得到覆盖。
+- 需要时，正式 C04 只审累计 Delta、受影响 Owner、关键回归边界，以及各适用评审要求的接受条件和证据。
 - 不重新评审所有未变化的治理文件或产品事实。
 - C04 只处理当前 Review Purpose / Scope / Core Acceptance Concerns 内的阻断问题；实际发现的其他可信问题登记为 Feedback。
 
