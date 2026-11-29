@@ -17,3 +17,7 @@ This patch fixes an empty-input pass in the requirements traceability validator 
 Use the exact v0.2.2 tag and its upgrade manifest. Adoption requires an incremental formal C04 covering the cumulative governance changes and directly affected rules. Preserve project facts and local profile customizations. The profiles remain opt-in and APLS keeps its existing activation rules.
 
 The traceability check is a mechanical consistency check. Semantic correctness and hardware behavior still require the relevant engineering evidence.
+
+## Independent review
+
+The first incremental C04 reported one major finding on upgrade review requirements. A new independent Codex session verified the correction and closed the finding on candidate `a2293188b634308fb8e22b9ff9ef94457a190ee1`. The release adds the original review records and final version metadata.
