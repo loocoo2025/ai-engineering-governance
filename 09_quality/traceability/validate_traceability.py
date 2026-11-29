@@ -206,7 +206,11 @@ def main():
         print('Prefer canonical Traces-From metadata.')
         print()
 
-    ok=(not missing and not unexpected and not detailed_only and not matrix_only
+    if not expected_targets:
+        print('ERROR: No SYS, NFR, or IF requirement IDs recognized. Check the requirement inputs and Markdown format.')
+        print()
+
+    ok=(bool(expected_targets) and not missing and not unexpected and not detailed_only and not matrix_only
         and duplicate_metadata==0 and duplicate_matrix==0 and not invalid_sources)
     print('RESULT: PASS' if ok else 'RESULT: FAIL')
     return 0 if ok else 1

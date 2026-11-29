@@ -167,7 +167,8 @@ git status --short
 
 ### Step 7 — 独立评审判定
 
-- 是否需要正式 C04 由目标 Manifest、当前项目 Profile 和 Human Project Owner 的要求共同决定。
+- 先按本项目当前有效的[保障策略第 5 节](../../00_project/governance/PROJECT_ASSURANCE_CADENCE_POLICY.md#5-正式-c04-的不可关闭触发事件)核对不可关闭触发项。命中任一项时，正式 C04 评审通过后才能采用。
+- 未命中强制触发项时，再检查目标 Manifest、当前项目 Profile 或 Human Project Owner 是否另有正式 C04 要求。
 - 需要时，正式 C04 只审累计 Delta、受影响 Owner、关键回归边界和升级证据。
 - 不重新评审所有未变化的治理文件或产品事实。
 - C04 只处理当前 Review Purpose / Scope / Core Acceptance Concerns 内的阻断问题；实际发现的其他可信问题登记为 Feedback。

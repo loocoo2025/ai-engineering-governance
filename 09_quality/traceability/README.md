@@ -18,6 +18,7 @@ python3 09_quality/traceability/validate_traceability.py
 默认通过条件：
 
 ```text
+Expected IDs > 0
 Missing IDs = 0
 Unexpected IDs = 0
 Detailed-only = 0
@@ -26,6 +27,8 @@ Duplicate Metadata Edges = 0
 Duplicate Matrix Edges = 0
 Invalid Source IDs = 0
 ```
+
+未识别到 SYS / NFR / IF 需求 ID 时，先检查需求文件内容和 Markdown 格式。
 
 脚本退出码：
 

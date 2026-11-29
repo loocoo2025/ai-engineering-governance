@@ -1,6 +1,6 @@
 # 模板文件索引
 
-预建文件数：248
+预建文件数：249
 
 ```text
 .gitignore
@@ -137,6 +137,7 @@
 09_quality/security/README.md
 09_quality/static_analysis/README.md
 09_quality/traceability/README.md
+09_quality/traceability/test_validate_traceability.py
 09_quality/traceability/validate_traceability.py
 10_ci_cd/build/README.md
 10_ci_cd/ci/README.md
