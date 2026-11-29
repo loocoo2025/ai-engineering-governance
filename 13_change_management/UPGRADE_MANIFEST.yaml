@@ -1,6 +1,6 @@
 schema_version: "1.1"
-framework_version: "v0.2.1"
-change_id: "CR-GOV-007"
+framework_version: "v0.2.2-candidate"
+change_id: "CR-GOV-008"
 source_compatibility:
   supported_known_versions:
     - "v0.1.0"
@@ -16,6 +16,7 @@ source_compatibility:
     - "v0.1.9"
     - "v0.2.0-rc.1"
     - "v0.2.0"
+    - "v0.2.1"
   unknown_legacy: "BLOCK_AND_REQUEST_EXACT_SOURCE_IDENTIFICATION"
 
 upgrade_strategy:
@@ -45,6 +46,7 @@ delta_path_scope:
     - "00_project/governance/modules/engineering/IMPLEMENTATION_CI_AND_VALIDATION.md"
     - "00_project/governance/modules/engineering/ISSUES_AND_CHANGE.md"
     - "00_project/governance/modules/engineering/NON_REGRESSION_CONTROL.md"
+    - "00_project/governance/modules/engineering/REQUIREMENTS_AND_TRACEABILITY.md"
     - "00_project/governance/modules/sessions/MODEL_ROUTING_AND_INDEPENDENT_SESSION.md"
     - "00_project/governance/modules/startup/TAKEOVER_AND_TASK_CHECKS.md"
     - "12_issues/feedback/FEEDBACK_REGISTER.md"
@@ -58,6 +60,9 @@ delta_path_scope:
     - "PROJECT_START_PROMPT.md"
     - "AI_LEGACY_PROJECT_STANDARDIZATION_GUIDE.md"
     - "AGENTS.md"
+    - "09_quality/traceability/README.md"
+    - "09_quality/traceability/validate_traceability.py"
+    - "09_quality/traceability/test_validate_traceability.py"
   public_adoption_docs:
     - "README.md"
     - "README_START_HERE.md"
@@ -78,9 +83,17 @@ delta_path_scope:
     - "13_change_management/release_notes/RELEASE_NOTES_v0.2.0.md"
     - "13_change_management/change_requests/CR-GOV-007-v0.2.1-review-cadence.md"
     - "13_change_management/release_notes/RELEASE_NOTES_v0.2.1.md"
+    - "13_change_management/change_requests/CR-GOV-008-v0.2.2-traceability-and-upgrade.md"
+    - "13_change_management/release_notes/RELEASE_NOTES_v0.2.2.md"
   unchanged_product_content_must_not_be_read_or_modified_by_default: true
 
 semantic_changes:
+  - id: "GOV-TRACEABILITY-002"
+    summary: "Formal upstream traceability requires at least one recognized SYS, NFR, or IF requirement ID. The validator fails on unrecognized or empty input instead of accepting an empty comparison."
+  - id: "GOV-UPGRADE-REVIEW-002"
+    summary: "Check the current project's mandatory assurance triggers before considering additional review requirements from the target manifest, project profile, or owner. A mandatory formal C04 must pass before adoption."
+  - id: "INDUSTRIAL-PROFILES-002"
+    summary: "Critical states require evidence, invalidation conditions, and permitted actions when evidence is insufficient. PLC profiles add scoped CPU, PLC/HMI, recovery, output arbitration, and bench evidence checks. Adoption remains opt-in."
   - id: "GOV-REVIEW-CADENCE-002"
     summary: "Stage questioning is not an automatic formal gate; compatible trigger events on one exact target may share one review, and task-tree depth does not create gate depth."
   - id: "GOV-REVIEW-STOP-002"
@@ -114,7 +127,7 @@ semantic_changes:
 
 required_migration_actions:
   - "Update all directly affected C04 role, prompt and session references together; do not leave old unconditional S0/S1 stopping instructions active."
-  - "Treat this release as a governance review-semantics change requiring incremental C04; do not use its maintenance exception to self-exempt this adoption."
+  - "Treat adoption of this release as a traceability and review semantics change requiring incremental formal C04. Apply the assurance policy before considering additional review requirements."
   - "Ship PLC/MCU profile attachments without automatically adopting them or adding project startup routes. Preserve existing locally customized profiles and adoption decisions; use a three-way merge or owner determination for same-path conflicts."
   - "Keep an existing project MULTI_AGENT_MODE selection; if absent, treat it as OFF. Enable AUTO_DELEGATE only on explicit owner selection."
   - "Deduplicate only current dynamic fact copies touched by the delta; preserve their values, original owners and historical snapshots."
@@ -134,6 +147,8 @@ mandatory_validation:
 
 targeted_validation:
   yaml_parse: "all changed YAML files"
+  traceability_validator: "python3 -B -m unittest discover -s 09_quality/traceability -p test_validate_traceability.py"
+  traceability_validator_when: "only when the cumulative delta affects the validator or its focused tests"
   framework_non_regression: "only invariants and guards hit by the cumulative delta"
   apls_source_identity: "verify pinned commit, selected paths, and Apache-2.0 license"
   apls_source_identity_when: "only when the cumulative delta changes the bundled snapshot or its source metadata"
