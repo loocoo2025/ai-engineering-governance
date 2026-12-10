@@ -6,7 +6,7 @@ SOURCE_VERSION: v0.2.2
 SOURCE_COMMIT: 6d6b738a8b0c2ff77fd8cbe44f5d888c0a0f6318
 IMPLEMENTATION_BASE_COMMIT: f1f5fc49fd06a3c1d01c55c7aa20ae0ae0d025e1
 TARGET_VERSION: v0.2.3
-STATUS: PENDING_INCREMENTAL_C04
+STATUS: PENDING_INCREMENTAL_C04_REREVIEW
 AUTHORITY_OWNER: Human Project Owner
 ```
 
@@ -25,3 +25,11 @@ AUTHORITY_OWNER: Human Project Owner
 适用保障政策第 5 节公开候选触发。候选冻结后登记精确 Git Commit，并以此为唯一评审 Target。一次 `INDEPENDENT_SESSION_CREATION`、一次 `FORMAL_C04_DISPATCH` 和该会话的一次 `REAL_MODEL_INVOCATION` 分别登记在请求中。Reviewer 只接收受控资料，无候选或远端写权限。预定义的正式记录位置为 `05_reviews/C04-GOV-009-v0.2.3-incremental.md`。
 
 `FILE_MODIFICATION` 与 `COMMIT` 仅用于必要候选材料，以及通过后归档评审记录和登记正式版本。`TAG_CREATION`、GitHub `main` 与 `v0.2.3` 的快进 `PUSH`、GitHub 稳定 `RELEASE` 分开核对，均只在独立 C04 通过且发布目标绑定一致后执行一次。未知结果先对账，不自动重试。发布不改旧 Tag，不代表任何下游项目已采用。
+
+## 初审与负责人确认的复审范围
+
+初审 `C04-GOV-009-v0.2.3-incremental` 对 `1372ec2ca21d4d4e2be1a38c1c98d9cc7e9b7df5` 给出 `CHANGES_REQUESTED`，唯一开放项为 `C04-GOV-009-S2-001`。初审包的接口事前裁决条件漏写了「以安全为由」，因而纳入了候选此次未要求负责人专项裁决的其他动机。初审记录和精确 Target 保留。
+
+负责人明确确认复审按原来的「以安全为由」执行。拟以安全为由限制功能或改变生效条件时，核对 C02 是否先说明具体风险、可行方案及对功能和验收的影响，并由项目负责人裁决。成本、性能等原因如改变已批准的需求、接口或验收条件，仍适用既有变更流程。本次仅冻结更正后的接受条件，未修改架构设计规则、验收规则或其他治理语义。
+
+负责人授权一次新的独立只读会话、正式 C04 复审派发和该会话一次模型调用。只验证该 S2 的关闭条件和更正引入的直接回归，预定义复审记录为 `05_reviews/C04-GOV-009-v0.2.3-rereview-01.md`。通过后可直接创建 `v0.2.3` Tag、快进推送并正式发布。
