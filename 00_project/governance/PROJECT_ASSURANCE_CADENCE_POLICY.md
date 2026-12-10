@@ -212,6 +212,8 @@ PROJECT_OWNER
     <- controlled result returns to C00
 ```
 
+同一物理 C00 会话持续运行时，按[当前事实规则第 36.7 节](modules/engineering/CURRENT_TRUTH_AUTHORITY_AND_REVIEW.md#367-同一会话中的当轮落盘)及时落盘和校正引用。上下文压缩后按[上下文接续规则第 8.1 节](AI_CONTEXT_RESET_AND_BASELINE_RELEARN_RULES.md#81-knowledge-continuation-不是-baseline-relearn)恢复当前任务所需事实。
+
 物理 C00 Session 仍在以下情况切换为 `C00-vNext`：
 
 - 达到强制上下文阈值；

@@ -9,7 +9,7 @@
 - 检查 Authorization Contract 的适用性、消费和对账状态；
 - 维护事实所有权边界；
 - 不承担大规模编码；
-- 确保重要决定落盘。
+- 按[当前事实规则第 36.7 节](../../governance/modules/engineering/CURRENT_TRUTH_AUTHORITY_AND_REVIEW.md#367-同一会话中的当轮落盘)，在持续会话中当轮同步已确认的治理变化。
 - 组织 Finding→Invariant→Regression Guard 闭环，并在适用 C04/Release 前核验 Non-Regression Validation。
 
 ---

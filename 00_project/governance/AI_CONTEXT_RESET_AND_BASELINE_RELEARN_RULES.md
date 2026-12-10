@@ -265,6 +265,8 @@ Provider、Model、Runtime 或 Harness 切换时，逻辑 C00 可以保持连续
 
 Knowledge Continuation 只确认当前岗位和任务能够安全续接，不清理或重建完整 Baseline。条件不满足、上下文连续性无法证明或出现事实混淆时，必须执行本文件定义的 Baseline Relearn。正式 C04 始终创建新的独立 Session，不适用 Knowledge Continuation 例外。
 
+同一会话发生上下文压缩后，在继续依赖此前上下文的工作前，只从权威文件核对当前任务及下一步所需的决定、授权和适用 Gate。压缩摘要可用来定位，当前有效内容以权威记录为准。按[当前事实规则第 36.7 节](modules/engineering/CURRENT_TRUTH_AUTHORITY_AND_REVIEW.md#367-同一会话中的当轮落盘)处理缺项和冲突。达到信息充分即可继续，已命中强制切换或 Baseline Relearn 条件的按原规则处理。
+
 ---
 
 # 9. 大重置前的按需知识压缩
