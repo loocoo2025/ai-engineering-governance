@@ -1,6 +1,6 @@
 schema_version: "1.1"
-framework_version: "v0.2.2"
-change_id: "CR-GOV-008"
+framework_version: "v0.2.3-candidate"
+change_id: "CR-GOV-009"
 source_compatibility:
   supported_known_versions:
     - "v0.1.0"
@@ -17,6 +17,7 @@ source_compatibility:
     - "v0.2.0-rc.1"
     - "v0.2.0"
     - "v0.2.1"
+    - "v0.2.2"
   unknown_legacy: "BLOCK_AND_REQUEST_EXACT_SOURCE_IDENTIFICATION"
 
 upgrade_strategy:
@@ -53,6 +54,7 @@ delta_path_scope:
     - "13_change_management/templates/治理模板升级-GOVERNANCE_TEMPLATE_UPGRADE_TEMPLATE.md"
   affected_templates_and_routes:
     - "00_project/governance/modules/*/INDEX.yaml"
+    - "00_project/ai_context/ROLE_BRIEFS/C00_CONTROL.md"
     - "00_project/ai_context/ROLE_BRIEFS/C04_INDEPENDENT_REVIEW.md"
     - "00_project/ai_context/CURRENT_STATE.md"
     - "05_reviews/*/"
@@ -63,6 +65,8 @@ delta_path_scope:
     - "09_quality/traceability/README.md"
     - "09_quality/traceability/validate_traceability.py"
     - "09_quality/traceability/test_validate_traceability.py"
+    - "01_product_requirements/acceptance_criteria.md"
+    - "04_design/interface_design/INTERFACE_DESIGN_TEMPLATE.md"
   public_adoption_docs:
     - "README.md"
     - "README_START_HERE.md"
@@ -85,9 +89,17 @@ delta_path_scope:
     - "13_change_management/release_notes/RELEASE_NOTES_v0.2.1.md"
     - "13_change_management/change_requests/CR-GOV-008-v0.2.2-traceability-and-upgrade.md"
     - "13_change_management/release_notes/RELEASE_NOTES_v0.2.2.md"
+    - "13_change_management/change_requests/CR-GOV-009-v0.2.3-governance-clarifications.md"
+    - "13_change_management/release_notes/RELEASE_NOTES_v0.2.3.md"
   unchanged_product_content_must_not_be_read_or_modified_by_default: true
 
 semantic_changes:
+  - id: "GOV-INTERFACE-OUTCOME-001"
+    summary: "Explain proposed safety-driven restrictions before changing functionality or activation. Verify the approved observable result rather than treating a draft or intermediate acknowledgement as delivery."
+  - id: "GOV-EVIDENCE-TIMING-001"
+    summary: "Identify the specific action that depends on missing information. Pause that action and continue authorized work that does not depend on it. Collect real-environment evidence when the relevant integration or acceptance step needs it."
+  - id: "GOV-DURABLE-DECISIONS-001"
+    summary: "Record confirmed changes in the current turn in existing authoritative files. Correct stale references and resolve substantive conflicts through the proper owner. After compaction, load only the authoritative information needed to continue."
   - id: "GOV-TRACEABILITY-002"
     summary: "Formal upstream traceability requires at least one recognized SYS, NFR, or IF requirement ID. The validator fails on unrecognized or empty input instead of accepting an empty comparison."
   - id: "GOV-UPGRADE-REVIEW-002"
@@ -127,7 +139,8 @@ semantic_changes:
 
 required_migration_actions:
   - "Update all directly affected C04 role, prompt and session references together; do not leave old unconditional S0/S1 stopping instructions active."
-  - "Treat adoption of this release as a traceability and review semantics change requiring incremental formal C04. Apply the assurance policy before considering additional review requirements."
+  - "Treat adoption of this release as an acceptance and current-fact handling change requiring incremental formal C04. Apply the assurance policy and every applicable additional review requirement."
+  - "Merge the acceptance and interface template guidance only. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."
   - "Ship PLC/MCU profile attachments without automatically adopting them or adding project startup routes. Preserve existing locally customized profiles and adoption decisions; use a three-way merge or owner determination for same-path conflicts."
   - "Keep an existing project MULTI_AGENT_MODE selection; if absent, treat it as OFF. Enable AUTO_DELEGATE only on explicit owner selection."
   - "Deduplicate only current dynamic fact copies touched by the delta; preserve their values, original owners and historical snapshots."
