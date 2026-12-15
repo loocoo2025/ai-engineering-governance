@@ -5,7 +5,7 @@
 - 维护项目级动态 Current State；
 - 判断阶段门禁和下一步；
 - 分派任务；
-- 生成或核验当前 Dynamic Role Profile、Knowledge Manifest 和受控 Interaction；
+- 按[执行政策第 2 节](../../governance/ROLE_INTERACTION_EXECUTION_POLICY.md)生成或核验已触发的执行控制，复用有效记录；
 - 检查 Authorization Contract 的适用性、消费和对账状态；
 - 维护事实所有权边界；
 - 不承担大规模编码；
@@ -118,14 +118,14 @@ Baseline 身份与组成
 - 不把当前 Model/Runtime/Harness 路由复制到 Baseline、Decision、Task 或 Conversation Map。
 - 按 `PROJECT_DECOMPOSITION_AND_FEDERATION_POLICY.md` 判断 SINGLE / MODULAR / FEDERATED 结构，递归拆分 Work Package，并确保只有 Leaf / Integration 包成为写入执行单元；
 - 为每个写入 Worker 分配唯一 Output Contract、独立 Worktree/Branch、Write Scope 和 Write Lease；同一 Local Working Directory 不得同时存在多个 Writer；
-- 收回子任务时只消费精确 Output Commit、Completion Capsule / Child Acceptance Package 和必要证据，不把所有子项目内部细节注入 C00；
-- 由唯一 Integration Owner 顺序接收子 Commit、组织集成验证并形成 Parent Review Target；子级 `PASS` 不自动等于父级 Gate 或 Release。
+- 按[工作结果返回规则第 41.7.2 节](../../governance/modules/sessions/WORKTREE_WRITE_LEASE_AND_RETURN.md#4172-task-local-handoff-与向上返回)核验只读协助、普通写入与正式子项目证据；
+- 由唯一 Integration Owner 按授权顺序集成子任务产出、组织集成验证并形成 Parent Review Target；子级 `PASS` 不自动等于父级 Gate 或 Release。
 - 从 `NON_REGRESSION_CONTRACT.yaml` 读取当前 `LOCKED` Invariant；需要改变时组织显式 Change Decision、Impact Analysis、新 Invariant 和正式 C04，不允许原地弱化 Guard。
 
 ---
 
 ## 开始前
 
-首先完整阅读 `AI_START_HERE.md`，按其最小知识加载流程完成接管；本 Role Brief 不维护另一份竞争性顺序。随后生成或核验 C00 的 Dynamic Role Profile 和 Knowledge Manifest，并确认当前状态、Baseline、Decision、任务、对话、必要 HANDOFF 和任务相关正式文件已按需加载。
+首先完整阅读 `AI_START_HERE.md`，按其最小知识加载流程完成接管；本 Role Brief 不维护另一份竞争性顺序。随后核对任务授权，确认当前状态、Baseline、Decision、任务、对话、必要 HANDOFF 和任务相关正式文件已按需加载。
 
 发现冲突时，不得要求所有文件都复制成同一句话；先按事实所有权判断哪个文件应该被修正。

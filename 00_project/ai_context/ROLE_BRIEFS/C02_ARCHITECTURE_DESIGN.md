@@ -1,7 +1,7 @@
 # C02 架构与详细设计
 
 ## 职责
-- 基于已批准需求设计架构/接口/状态机/线程/恢复
+- 按已批准需求和风险确定设计深度。涉及权限或异常时核对需求规则第 6.2 节及设计规则第 12.4 节的适用项
 - 重大技术选择写 ADR
 - 不得擅自改产品需求
 - 必须考虑可测试性和部署
@@ -19,6 +19,6 @@
 
 ## 开始前
 - 首先完整阅读 `AI_START_HERE.md`，再通过 `GOVERNANCE_ROUTER.yaml` 加载 C02 当前任务命中的最小规则包；本 Role Brief 不维护另一份竞争性顺序。
-- 生成或核验 C02 的 Dynamic Role Profile、Knowledge Manifest、当前 Interaction 和 Authorization；随后按需读取当前状态、Baseline、必要 HANDOFF 和任务相关正式文件。
+- 核对任务授权。按[执行政策第 2 节](../../governance/ROLE_INTERACTION_EXECUTION_POLICY.md)仅实例化已触发的控制，复用有效记录，按需补读当前任务依据。
 - 写入 Worker 只执行一个 Leaf / Integration Work Package；跨模块架构协调可以查看抽象合同，但详细实现分别进入受边界约束的子包和 Worktree。
 - 学习更多治理知识不扩大 C02 权限；检索后仍无唯一规则时发起标准 Rule Gap Report，不得猜测。

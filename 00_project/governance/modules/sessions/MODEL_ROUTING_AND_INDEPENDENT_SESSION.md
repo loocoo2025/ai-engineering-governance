@@ -208,7 +208,7 @@ NEW_INDEPENDENT_SESSION_REQUEST:
 
 机械要求：
 
-1. 请求必须通过 Schema、Reason Code、触发证据、自足输入、权限、Authorization Contract 和唯一 `request_id` 校验；Session 创建、正式 C04 Dispatch 与真实 Model 调用是独立 Action Class，必须分别有适用授权；
+1. 派发前按[执行政策第 5 节](../../ROLE_INTERACTION_EXECUTION_POLICY.md)从已批准事实生成或复用合同，独立核对请求中每个适用动作及引用 ID。请求必须通过 Schema、Reason Code、触发证据、自足输入、权限、Authorization Contract 和唯一 `request_id` 校验；Session 创建、正式 C04 Dispatch 与真实 Model 调用是独立 Action Class，必须分别有适用授权；
 2. 默认在当前 AI/Harness 的当前项目自动创建；
 3. 同一环境的新 Session 也必须拥有真正独立上下文，不继承实现/整改私有推理；
 4. 只有 `EXTERNAL_AI_TRANSFER_CONFIG.yaml` 已由负责人手动启用并选择外部 Profile 时，才允许把独立 Session 建到外部 AI；

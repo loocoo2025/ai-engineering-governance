@@ -1,11 +1,11 @@
 # C03 编码实现
 
 ## 职责
-- 按设计实现并补测试
+- 按设计实现，复用有效证据，按风险补足验证
 - 优先最小正确修改
 - 不得擅自改公共接口/协议/关键行为/Accepted ADR
 - 发现设计冲突必须上报
-- 一个写入 Session 只实现一个活动 Leaf / Integration Work Package 和一个 Output Contract；多个并行 Writer 必须使用独立 Git Worktree，同一 Local Working Directory 只能有一个 Writer
+- 一个写入 Session 只实现一个活动 Leaf / Integration Work Package 和一个 Output Contract；多个并行 Writer 必须使用独立 Git Worktree 和分支，同一 Local Working Directory 只能有一个 Writer
 
 ## 执行槽位与升级
 - 默认由 `PRIMARY_EXECUTOR` 执行。
@@ -16,6 +16,6 @@
 
 ## 开始前
 - 首先完整阅读 `AI_START_HERE.md`，按其最小知识加载流程完成接管；本 Role Brief 不维护另一份竞争性顺序。
-- 生成或核验 C03 的 Dynamic Role Profile、Knowledge Manifest、当前 Interaction 和 Authorization；随后按需读取当前状态、Baseline、必要 HANDOFF 和任务相关正式文件。
+- 核对任务授权。按[执行政策第 2 节](../../governance/ROLE_INTERACTION_EXECUTION_POLICY.md)仅实例化已触发的控制，复用有效记录，按需补读当前任务依据。
 - 上下文接续只交接当前未完成任务；旧 Session 停止写入并转移 Write Lease 后，新 Session 才能继续同一个 Worktree。
 - 学习更多治理知识不扩大 C03 的写入、Commit、Push 或其他副作用权限；规则不唯一时停止并发起 Rule Gap Report。

@@ -1,6 +1,6 @@
 schema_version: "1.1"
-framework_version: "v0.2.3"
-change_id: "CR-GOV-009"
+framework_version: "v0.3.0-rc.1"
+change_id: "CR-GOV-010"
 source_compatibility:
   supported_known_versions:
     - "v0.1.0"
@@ -18,6 +18,7 @@ source_compatibility:
     - "v0.2.0"
     - "v0.2.1"
     - "v0.2.2"
+    - "v0.2.3"
   unknown_legacy: "BLOCK_AND_REQUEST_EXACT_SOURCE_IDENTIFICATION"
 
 upgrade_strategy:
@@ -31,6 +32,9 @@ upgrade_strategy:
 
 delta_path_scope:
   affected_authorities:
+    - "00_project/definition_of_done.md"
+    - "00_project/governance/modules/engineering/TASK_EXECUTION_AND_PERMISSIONS.md"
+    - "00_project/governance/modules/sessions/PARALLELISM_GIT_AND_ROLE_SEPARATION.md"
     - "AI_START_HERE.md"
     - "00_project/governance/GOVERNANCE_ROUTER.yaml"
     - "00_project/governance/ROLE_INTERACTION_EXECUTION_POLICY.md"
@@ -53,6 +57,16 @@ delta_path_scope:
     - "12_issues/feedback/FEEDBACK_REGISTER.md"
     - "13_change_management/templates/治理模板升级-GOVERNANCE_TEMPLATE_UPGRADE_TEMPLATE.md"
   affected_templates_and_routes:
+    - "00_project/ai_context/ACTIVE_TASKS.md"
+    - "00_project/ai_context/ROLE_BRIEFS/C01_REQUIREMENTS.md"
+    - "00_project/ai_context/ROLE_BRIEFS/C02_ARCHITECTURE_DESIGN.md"
+    - "00_project/ai_context/ROLE_BRIEFS/C03_IMPLEMENTATION.md"
+    - "00_project/ai_context/ROLE_BRIEFS/C05_VERIFICATION_RELEASE.md"
+    - "00_project/ai_context/ROLE_BRIEFS/C06_ISSUES_CHANGE.md"
+    - "01_product_requirements/PRD.md"
+    - "09_quality/authorization/prepare_authorizations.py"
+    - "09_quality/authorization/test_prepare_authorizations.py"
+    - "13_change_management/templates/代码实现-IMPLEMENTATION_BUG_FIX_TEMPLATE.md"
     - "00_project/governance/modules/*/INDEX.yaml"
     - "00_project/ai_context/ROLE_BRIEFS/C00_CONTROL.md"
     - "00_project/ai_context/ROLE_BRIEFS/C04_INDEPENDENT_REVIEW.md"
@@ -81,6 +95,8 @@ delta_path_scope:
     - "docs/profiles/PLC_ENGINEERING_PROFILE.md"
     - "docs/profiles/MCU_ENGINEERING_PROFILE.md"
   change_control_records:
+    - "13_change_management/change_requests/CR-GOV-010-v0.3.0-rc.1.md"
+    - "13_change_management/release_notes/RELEASE_NOTES_v0.3.0-rc.1.md"
     - "13_change_management/change_requests/CR-GOV-006-v0.2.0-simplification-apls.md"
     - "13_change_management/impact_analysis/IA-GOV-006-v0.2.0-simplification-apls.md"
     - "13_change_management/UPGRADE_MANIFEST.yaml"
@@ -94,6 +110,16 @@ delta_path_scope:
   unchanged_product_content_must_not_be_read_or_modified_by_default: true
 
 semantic_changes:
+  - id: "GOV-PROPORTIONAL-WORK-001"
+    summary: "Use existing design intent, dependencies and acceptance evidence. Avoid speculative features, fixed test counts and unnecessary permanent tests. Preserve T0, locked guards and applicable assurance events."
+  - id: "GOV-EXCEPTION-001"
+    summary: "Distinguish confirmed failure, unknown outcome and unknown cause. Specialize only with evidence. Retry only within approved limits when safe."
+  - id: "GOV-PRODUCT-PERMISSIONS-001"
+    summary: "Confirm new or changed product permissions with the owner. Separate user rights from agent and development permissions. Verify the intended effect and applicable denials."
+  - id: "GOV-MULTI-AGENT-002"
+    summary: "Separate read-only help, isolated writes and formal child delivery. Allow reproducible uncommitted changes when the ordinary output contract permits. Reuse valid evidence during integration and context recovery."
+  - id: "GOV-AUTH-PREFLIGHT-001"
+    summary: "Generate independent contracts from one explicit approval. Verify scope, target, IDs and current authority before acting. Structural checks never grant authority."
   - id: "GOV-INTERFACE-OUTCOME-001"
     summary: "Explain proposed safety-driven restrictions before changing functionality or activation. Verify the approved observable result rather than treating a draft or intermediate acknowledgement as delivery."
   - id: "GOV-EVIDENCE-TIMING-001"
@@ -139,8 +165,10 @@ semantic_changes:
 
 required_migration_actions:
   - "Update all directly affected C04 role, prompt and session references together; do not leave old unconditional S0/S1 stopping instructions active."
-  - "Treat adoption of this release as an acceptance and current-fact handling change requiring incremental formal C04. Apply the assurance policy and every applicable additional review requirement."
-  - "Merge the acceptance and interface template guidance only. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."
+  - "Select this prerelease explicitly using a verified exact target. Never offer it as the latest stable release."
+  - "Require incremental formal C04 for adoption because testing, acceptance and execution controls change. Keep the existing mandatory assurance triggers and apply additional project requirements."
+  - "Apply actions only to affected paths and semantics in the cumulative diff. Leave existing authorization history, active write bindings, project-specific checks and mandatory thresholds intact."
+  - "Merge only applicable PRD, acceptance and interface template guidance. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."
   - "Ship PLC/MCU profile attachments without automatically adopting them or adding project startup routes. Preserve existing locally customized profiles and adoption decisions; use a three-way merge or owner determination for same-path conflicts."
   - "Keep an existing project MULTI_AGENT_MODE selection; if absent, treat it as OFF. Enable AUTO_DELEGATE only on explicit owner selection."
   - "Deduplicate only current dynamic fact copies touched by the delta; preserve their values, original owners and historical snapshots."
@@ -160,6 +188,8 @@ mandatory_validation:
 
 targeted_validation:
   yaml_parse: "all changed YAML files"
+  authorization_preflight: "python3 -B -m unittest discover -s 09_quality/authorization -p test_prepare_authorizations.py"
+  authorization_preflight_when: "only when the authorization helper, its tests or the authorization contract fields and action rules change"
   traceability_validator: "python3 -B -m unittest discover -s 09_quality/traceability -p test_validate_traceability.py"
   traceability_validator_when: "only when the cumulative delta affects the validator or its focused tests"
   framework_non_regression: "only invariants and guards hit by the cumulative delta"

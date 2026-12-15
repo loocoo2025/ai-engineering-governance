@@ -434,6 +434,8 @@ S0～S3 都是当前 Scope 内的正式 Finding，在当前 Review Target 被接
 
 ### 38.7.3 Finding、Advisory 与关闭
 
+在冻结范围涉及设计或交付时，核对额外功能、抽象与异常分支的实际依据，核对是否擅自收紧产品权限或用中间状态冒充实际生效。只有能指出违反的接受条件及实质后果时才形成 Finding。单纯偏好更短、更简单的写法记为 Advisory，不扩大评审范围。
+
 正式 Finding 是当前 Scope 内可验证的缺陷、遗漏、矛盾、不可验证性、证据不足、不可接受风险或其他实质阻断，导致 Review Target 无法满足适用的 Current Truth、已批准需求、Acceptance Criteria / Threshold、Gate、安全或合规要求、Traceability、已批准架构/接口/设计约束或工程治理要求。Finding 必须同时说明与当前 Task/Change 的关系、判定依据以及为什么不关闭就不能接受当前 Target。
 
 必须区分：

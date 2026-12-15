@@ -388,8 +388,9 @@ milestone/M3
 
 ## 13.1 分层项目的最小重学习范围
 
-- Child / Leaf Worker 默认只学习自身当前 Baseline、Parent–Child Contract、直接接口、适用要求、任务和验证边界；
-- Parent / Integration Session 默认学习 System Integration Manifest、Child Acceptance Package、接口合同和系统级 Current Truth，不加载全部 Child 内部实现上下文；
+- 普通多 Agent 协作恢复时，Root 只核对未完成切片、直接依赖、当前授权、适用的 Writer 状态及[已返回证据](modules/sessions/WORKTREE_WRITE_LEASE_AND_RETURN.md#4172-task-local-handoff-与向上返回)。无需重放已完成子会话或补造正式子项目材料。
+- Child / Leaf Worker 只学习当前任务涉及的 Baseline、适用的 Parent–Child Contract、直接接口、要求和验证边界；
+- 正式子项目集成时，Parent / Integration Session 按需学习 System Integration Manifest、Child Acceptance Package、接口合同和系统级 Current Truth，不加载全部 Child 内部实现上下文；
 - 只有证据不一致、集成失败、系统 Finding、安全/合规/数据完整性风险或明确审核要求，才对精确 Child Target 定向下钻；
 - Parent 和 Child 各自在自己的治理边界执行 Baseline Relearn；不得用一个无限上下文 Session 代替分层事实与证据。
 

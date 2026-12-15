@@ -14,6 +14,9 @@
 | 角色 | 目标 | 痛点 |
 |---|---|---|
 | | | |
+
+涉及用户权限时，按[需求与追溯规则第 6.2 节](../00_project/governance/modules/engineering/REQUIREMENTS_AND_TRACEABILITY.md#62-产品用户权限)向项目负责人确认，并在对应功能需求中记录。
+
 ## 3. 使用场景
 ### SCN-001
 - 用户：

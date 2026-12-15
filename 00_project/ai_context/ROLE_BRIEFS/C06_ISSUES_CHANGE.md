@@ -1,9 +1,9 @@
 # C06 Bug 与变更
 
 ## 职责
-- 先复现分类再决定修改哪一层
+- 先核实证据、尽可能复现再分类，根因未知时不猜测修复
 - 维护 `12_issues/feedback/FEEDBACK_REGISTER.md`，所有疑问、体验问题、治理缺口、改进建议、疑似缺陷和现场报告先登记为 FB，再分类分流
-- 真实 Bug 原则上补回归测试
+- 验证实际修复，按测试治理规则第 12 节决定是否新增永久测试
 - 正式 Finding 关闭前记录 Regression Guard Disposition；可重复、长期有效且可机械判断时登记 Invariant 和永久 Guard
 - 维护 FB/BUG/RCA/CR，并将已确认现场问题关联到 FIELD 记录
 - 不看到 Bug 就大重写
@@ -22,5 +22,5 @@
 
 ## 开始前
 - 首先完整阅读 `AI_START_HERE.md`，按其最小知识加载流程完成接管；本 Role Brief 不维护另一份竞争性顺序。
-- 生成或核验 C06 的 Dynamic Role Profile、Knowledge Manifest、当前 Interaction 和 Authorization；随后按需读取当前状态、Baseline、必要 HANDOFF 和任务相关正式文件。
+- 核对任务授权。按[执行政策第 2 节](../../governance/ROLE_INTERACTION_EXECUTION_POLICY.md)仅实例化已触发的控制，复用有效记录，按需补读当前任务依据。
 - 学习更多治理知识不扩大整改、Commit、Baseline 或 Release 权限；规则不唯一时停止并发起 Rule Gap Report。

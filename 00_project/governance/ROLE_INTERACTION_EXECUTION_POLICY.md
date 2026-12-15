@@ -128,7 +128,7 @@ Dynamic Role Profile、Knowledge Manifest、Interaction Contract、Authorization
 
 1. 只有 Profile 已被触发或明确采用时，其缺失、不完整、过期或与 Current Truth 冲突才标记 `ROLE_PROFILE_NOT_READY`；未触发时不得以缺少 Profile 阻断普通任务；
 2. Profile 是当前授权和权威文件的受控投影，不是新的 Current Truth Owner；
-3. Task、Gate、授权、Role、执行环境或关键输入变化时必须重新验证，必要时重新生成；
+3. Task、Gate、授权、Role、执行环境或关键输入变化时必须重新验证，必要时重新生成，未变化时复用有效 Profile；
 4. Profile 只能缩小已获授权，不能扩大授权；
 5. 静态 Role Brief 负责稳定职责，动态 Profile 负责本次执行边界，二者不得互相覆盖。
 6. 当前或适用 Gate 绑定、适用事实 Owner 绑定必须分别对照 Current Truth、稳定 Role Brief、当前 Task / Work Package 和 Authorization 校验；任一绑定缺失、过期或冲突时不得声明 `ROLE_PROFILE_READY`；
@@ -218,21 +218,16 @@ RESULT_UNKNOWN_RECONCILIATION_REQUIRED
 
 ## 5. 通用授权合同与生命周期
 
-任何会产生副作用或正式治理结果的动作，必须绑定一个精确授权合同。至少包含：
+执行副作用或形成正式治理结果前必须核对授权。按第 2 节激活控制，已明确授权的普通可逆本地操作可直接引用现有任务，不另建表单。触发授权合同时，完整字段、动作类别和单次限制以 [GOVERNANCE_EXECUTION_CONTRACTS.yaml](GOVERNANCE_EXECUTION_CONTRACTS.yaml) 的 `authorization_contract` 为准。
 
-```text
-AUTHORITY_OWNER
-ACTION
-SCOPE
-TARGET
-ALLOWED_SIDE_EFFECTS
-FORBIDDEN_SIDE_EFFECTS
-VALIDITY
-CONSUMPTION_EVENT
-TERMINAL_STATE
-RETRY_POLICY
-ESCALATION
-```
+**生成与预检**。一次明确批准可覆盖逐项列出的多个动作。C00 或工具从原授权提取共同事实，每个动作使用独立 ID，分别绑定允许的副作用、消费事件与有效期。不得推定未列出的权限，不同目标分批处理。已有授权只缺格式时，在执行前依据原文补齐。缺少真实授权或有歧义时，只询问未决部分，禁止追溯补签。
+
+执行前对照原始批准、实际请求和最新状态核验动作集合、ID、精确目标、范围、禁止事项、有效期、前置条件及剩余次数。条件性授权须在条件实际满足后才可执行。未通过时停止受影响动作，预检本身不消费授权。
+
+可用 `python3 -B 09_quality/authorization/prepare_authorizations.py [--prepare] --target TARGET ACTION=ID ...` 进行机械预检。参数取自待执行请求。标准输入为 UTF-8 JSON，示例见[定向测试](../../09_quality/authorization/test_prepare_authorizations.py)。
+
+- `--prepare` 将已核准的 `common` 共享字段与 `actions` 中各动作专属字段合成为完整合同数组，冲突或缺项不生成。输入不包含由请求映射提供的 `action` 和 `authorization_id`。
+- 省略开关时直接检查完整数组，不修复已有合同。工具按标准字段、非空文本、正整数次数及字符串或文本数组形式的副作用检查，拒绝非 `ISSUED_UNUSED` 状态。结构通过不证明批准真实、未过期或条件满足。工具不签发、消费或派发。未使用工具时按相同合同逐项核验。
 
 授权状态：
 

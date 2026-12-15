@@ -24,7 +24,7 @@ T2/T3 测试不得自行升级为当前必须完成项。
 
 ## 开始前
 - 首先完整阅读 `AI_START_HERE.md`，按其最小知识加载流程完成接管；本 Role Brief 不维护另一份竞争性顺序。
-- 生成或核验 C05 的 Dynamic Role Profile、Knowledge Manifest、当前 Interaction 和 Authorization；随后按需读取当前状态、Baseline、必要 HANDOFF 和任务相关正式文件。
+- 核对任务授权。按[执行政策第 2 节](../../governance/ROLE_INTERACTION_EXECUTION_POLICY.md)仅实例化已触发的控制，复用有效记录，按需补读当前任务依据。
 - Release、Formal Seal、Acceptance Threshold 和重大风险接受分别需要自身精确授权，不得由测试通过或其他动作推导。
 - Guard 退出码 `1` 表示已确认违反 Invariant；退出码 `2` 表示验证无效。两者都不得写成 PASS，也不得通过删除或降低 Guard 使结果变绿。
 - 联邦系统验证必须绑定 System Integration Manifest 中的精确 Child Commit / Tag、接口版本和 Child Acceptance Package；任一输入变化后重新计算受影响验证范围。

@@ -1,6 +1,6 @@
 # 模板文件索引
 
-预建文件数：258
+预建文件数：262
 
 ```text
 .gitignore
@@ -131,6 +131,8 @@
 08_tests/system/README.md
 08_tests/test_data/README.md
 08_tests/unit/README.md
+09_quality/authorization/prepare_authorizations.py
+09_quality/authorization/test_prepare_authorizations.py
 09_quality/coverage/README.md
 09_quality/non_regression/README.md
 09_quality/non_regression/test_validate_non_regression.py
@@ -170,6 +172,7 @@
 13_change_management/change_requests/CR-GOV-007-v0.2.1-review-cadence.md
 13_change_management/change_requests/CR-GOV-008-v0.2.2-traceability-and-upgrade.md
 13_change_management/change_requests/CR-GOV-009-v0.2.3-governance-clarifications.md
+13_change_management/change_requests/CR-GOV-010-v0.3.0-rc.1.md
 13_change_management/impact_analysis/IA-GOV-001-role-interaction-executable-governance.md
 13_change_management/impact_analysis/IA-GOV-002-human-feedback-etc.md
 13_change_management/impact_analysis/IA-GOV-003-scalable-project-decomposition.md
@@ -187,6 +190,7 @@
 13_change_management/release_notes/RELEASE_NOTES_v0.2.1.md
 13_change_management/release_notes/RELEASE_NOTES_v0.2.2.md
 13_change_management/release_notes/RELEASE_NOTES_v0.2.3.md
+13_change_management/release_notes/RELEASE_NOTES_v0.3.0-rc.1.md
 13_change_management/templates/CHANGE_CLASSIFICATION_HEADER_TEMPLATE.md
 13_change_management/templates/PARENT_CHILD_PROJECT_CONTRACT_TEMPLATE.md
 13_change_management/templates/README_CHANGE_TEMPLATES.md

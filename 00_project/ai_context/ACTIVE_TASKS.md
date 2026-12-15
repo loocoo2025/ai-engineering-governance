@@ -164,4 +164,4 @@ ONE_LOCAL_WORKING_DIRECTORY
 - 不同 Worktree 的 Write Scope 默认不得重叠；必须修改共享文件或接口时，串行执行或先建立上游/Integration Work Package；
 - 无 Git、无法建立 Worktree 或无法证明 Write Lease 唯一时，禁止并行写入，只能串行单 Writer；
 - Worktree、Commit、Merge、Push 和 Release 分别受权，不因存在 Workspace Binding 自动获得权限；
-- Parent / C00 通过精确 Commit 和 Completion / Acceptance Package 接收结果，不接收未锚定的“已经完成”声明。
+- Parent / C00 按[工作结果返回规则第 41.7.2 节](../governance/modules/sessions/WORKTREE_WRITE_LEASE_AND_RETURN.md#4172-task-local-handoff-与向上返回)核验对应产出。
