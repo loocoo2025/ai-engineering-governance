@@ -1,5 +1,5 @@
 schema_version: "1.1"
-framework_version: "v0.3.0-rc.1"
+framework_version: "v0.3.0"
 change_id: "CR-GOV-010"
 source_compatibility:
   supported_known_versions:
@@ -95,6 +95,8 @@ delta_path_scope:
     - "docs/profiles/PLC_ENGINEERING_PROFILE.md"
     - "docs/profiles/MCU_ENGINEERING_PROFILE.md"
   change_control_records:
+    - "05_reviews/C04-GOV-010-v0.3.0-rc.1-incremental.md"
+    - "13_change_management/release_notes/RELEASE_NOTES_v0.3.0.md"
     - "13_change_management/change_requests/CR-GOV-010-v0.3.0-rc.1.md"
     - "13_change_management/release_notes/RELEASE_NOTES_v0.3.0-rc.1.md"
     - "13_change_management/change_requests/CR-GOV-006-v0.2.0-simplification-apls.md"
@@ -165,7 +167,7 @@ semantic_changes:
 
 required_migration_actions:
   - "Update all directly affected C04 role, prompt and session references together; do not leave old unconditional S0/S1 stopping instructions active."
-  - "Select this prerelease explicitly using a verified exact target. Never offer it as the latest stable release."
+  - "Resolve the stable v0.3.0 tag to its exact commit and verify the release identity before applying the cumulative delta."
   - "Require incremental formal C04 for adoption because testing, acceptance and execution controls change. Keep the existing mandatory assurance triggers and apply additional project requirements."
   - "Apply actions only to affected paths and semantics in the cumulative diff. Leave existing authorization history, active write bindings, project-specific checks and mandatory thresholds intact."
   - "Merge only applicable PRD, acceptance and interface template guidance. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."

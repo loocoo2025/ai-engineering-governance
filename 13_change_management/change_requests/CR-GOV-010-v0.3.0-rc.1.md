@@ -5,7 +5,9 @@ CHANGE_CLASS: GOVERNANCE_CHANGE / TEMPLATE_CHANGE
 SOURCE_VERSION: v0.2.3
 SOURCE_COMMIT: d0a047d10911169a58f8146d97c18a00841b1686
 TARGET_VERSION: v0.3.0-rc.1
-STATUS: LOCAL_CANDIDATE
+REVIEWED_COMMIT: 2aa5ebfda077f9eb2d175c442795680a67ca3d6c
+RELEASE_VERSION: v0.3.0
+STATUS: C04_PASS_RELEASE_READY
 AUTHORITY_OWNER: Human Project Owner
 ```
 
@@ -31,3 +33,11 @@ AUTHORITY_OWNER: Human Project Owner
 7. WP-07 仅恢复当前工作需要的已确认事实。升级按累计差异合并，保留项目定制和有效证据。
 
 本次改变测试与协作控制的适用方式。后续公开候选接受、项目正式采用分别按保障政策第 5 节执行。评审以冻结的候选 Commit 相对 SOURCE_COMMIT 的增量及直接回归为限。未改动的产品内容、APLS、工控 Profile、历史评审不在范围内。本地准备不代表独立 C04 已通过、已试用或已发布。
+
+## 独立评审与正式发布决定
+
+候选提交完成后，负责人另行授权一次独立只读 Codex 会话、正式 C04 派发和模型评审。评审仅覆盖精确候选相对 v0.2.3 的七项增量及直接回归。[C04 记录](../../05_reviews/C04-GOV-010-v0.3.0-rc.1-incremental.md) 对该候选给出 PASS，开放 Finding 为 0。评审正文按收到的本地归档原样保存，SHA-256 为 `43a7f22162ca82d8d4e21175106adf2a458227feac78d8d56b3ab1a6e76d9353`。
+
+负责人随后决定从已评审的内部候选直接发布 v0.3.0 正式版，跳过公开预发布及下游试用。此次发布只同步正式版本标识、发布说明、升级目标提示、评审归档及索引。候选的七项规则和工具保持原样。按保障政策第 5 节和第 5.1 节核对上述发布差异，原评审结论仍只绑定 REVIEWED_COMMIT。
+
+正式版本包含框架自身的稳定版本标识。下游项目仍应独立确认版本、保留定制并按升级清单执行适用评审和采用。
