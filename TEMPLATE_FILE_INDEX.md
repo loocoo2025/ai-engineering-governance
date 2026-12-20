@@ -1,6 +1,6 @@
 # 模板文件索引
 
-预建文件数：264
+预建文件数：267
 
 ```text
 .gitignore
@@ -104,6 +104,7 @@
 05_reviews/C04-GOV-009-v0.2.3-rereview-01.md
 05_reviews/C04-GOV-009-v0.2.3-rereview-02.md
 05_reviews/C04-GOV-010-v0.3.0-rc.1-incremental.md
+05_reviews/C04-GOV-011-v0.3.1-incremental.md
 05_reviews/ai_challenge_records/AI_CHALLENGE_TEMPLATE.md
 05_reviews/architecture_review/REVIEW_TEMPLATE.md
 05_reviews/code_review/CODE_REVIEW_TEMPLATE.md
@@ -174,6 +175,7 @@
 13_change_management/change_requests/CR-GOV-008-v0.2.2-traceability-and-upgrade.md
 13_change_management/change_requests/CR-GOV-009-v0.2.3-governance-clarifications.md
 13_change_management/change_requests/CR-GOV-010-v0.3.0-rc.1.md
+13_change_management/change_requests/CR-GOV-011-v0.3.1-product-constraints.md
 13_change_management/impact_analysis/IA-GOV-001-role-interaction-executable-governance.md
 13_change_management/impact_analysis/IA-GOV-002-human-feedback-etc.md
 13_change_management/impact_analysis/IA-GOV-003-scalable-project-decomposition.md
@@ -193,6 +195,7 @@
 13_change_management/release_notes/RELEASE_NOTES_v0.2.3.md
 13_change_management/release_notes/RELEASE_NOTES_v0.3.0-rc.1.md
 13_change_management/release_notes/RELEASE_NOTES_v0.3.0.md
+13_change_management/release_notes/RELEASE_NOTES_v0.3.1.md
 13_change_management/templates/CHANGE_CLASSIFICATION_HEADER_TEMPLATE.md
 13_change_management/templates/PARENT_CHILD_PROJECT_CONTRACT_TEMPLATE.md
 13_change_management/templates/README_CHANGE_TEMPLATES.md
