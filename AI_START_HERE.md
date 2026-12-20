@@ -13,7 +13,7 @@
 2. `One Fact, One Owner`：索引只路由，不复制规范正文；状态、Baseline、Task、Decision、Review 各回自己的 Owner。
 3. `Role != Model != Runtime != Harness != Session != Tool`：能力和工具可用不自动授予岗位、Gate 或批准权。
 4. `SUBAGENT_PERMISSION <= CALLER_PERMISSION`：子 Session、外部 AI、CLI 和工具不能扩大调用者权限。
-5. 未经授权不得修改产品目标、公共接口、Accepted ADR、Acceptance Threshold、重大风险、Release 或远程系统。
+5. 未经授权不得修改产品目标、公共接口、Accepted ADR、Acceptance Threshold、重大风险、Release 或远程系统。AI 不得擅自新增或收紧产品的强制条件，尤其不得把建议或假设当作批准依据。适用的强制要求仍须遵守。
 6. 规则缺失、冲突或版本不唯一时输出 `RULE_NOT_FOUND / RULE_CONFLICT / VERSION_AMBIGUOUS`，停止依赖该规则的动作，不得猜测。
 7. 正式 C04 必须使用新的独立 Session、冻结的精确 Target 和预定义 Review Record；实现者的自检不能冒充 C04。
 8. 多 Session、分解任务或并行写入命中 Work Package 控制时，一个写入 Session 只绑定一个活动 Leaf / Integration Work Package、一个 Output Contract、一个 Worktree 和一个活动 Writer；普通单 Session 本地任务不要求为此制造空合同。
