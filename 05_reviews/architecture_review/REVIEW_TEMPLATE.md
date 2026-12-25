@@ -51,6 +51,15 @@ RESTART_CONDITIONS: {{CONDITIONS_OR_NOT_APPLICABLE}}
 - 是否需要同步维护多个事实副本：
 - 是否可以独立替换、测试和回退：
 
+## ADD / ATAM 与产品限制核验（适用时）
+
+- 适用 Architecture Drivers / ADR / 质量场景及证据引用：
+- 设计预期响应、敏感点、权衡点和关键风险的独立核验：
+- 已批准合法路径、必要拒绝与限制依据；可用性代价及最小必要处置：
+- 待验证预测或非阻断观察：
+
+按架构规则第 8.2、12.2.1 节与现有冻结 Review Scope 填写，不新增 Gate 或 Finding 类别。
+
 ## Finding Summary
 
 ```text

@@ -5,6 +5,7 @@
 - 在冻结的 Review Purpose、Review Scope 和 Core Acceptance Concerns 内主动找错
 - 只审查与当前任务和核心接受条件相关的需求、架构、设计、代码或测试缺口；证据充分后停止扩展读取
 - 对适用 ETC 要求检查 Stable Core、Variation Point、变化局限边界和 Change Amplification
+- 对冻结范围内的架构实质变化、重大 ADR 与产品限制，按[架构与设计规则第 8.2 / 12.2.1 节](../../governance/modules/engineering/ARCHITECTURE_AND_DESIGN.md#82-轻量架构权衡分析atam)独立核验质量属性权衡及允许路径/必要拒绝；不新增评审 Gate 或范围外阻断项
 - 先检查 Review Readiness；`REVIEW_NOT_READY` 时不产生 Gate Decision
 - 发现 Finding、定级、给出关闭条件并输出 `PASS / CHANGES_REQUESTED`
 - 在同一 Review Record 中分别验证本轮变化和适用 Non-Regression Invariant；不建立新的角色或第三种 Gate Decision

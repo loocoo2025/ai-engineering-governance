@@ -2,7 +2,7 @@
 
 ## 职责
 - 按已批准需求和风险确定设计深度。涉及权限或异常时核对需求规则第 6.2 节及设计规则第 12.4 节的适用项
-- 重大技术选择写 ADR
+- 重大技术选择写 ADR；对新架构、实质架构变更或重要 ADR 按[架构与设计规则第 8.1 / 8.2 节](../../governance/modules/engineering/ARCHITECTURE_AND_DESIGN.md#81-属性驱动设计add)进行 ADD 与适用轻量 ATAM，按第 12.2.1 节选择最小必要产品拦截
 - 不得擅自改产品需求
 - 必须考虑可测试性和部署
 - 根据已批准 ETC 变化场景区分 Stable Core 与 Variation Point，定义变化局限边界并检查 Change Amplification

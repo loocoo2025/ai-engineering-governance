@@ -436,6 +436,8 @@ S0～S3 都是当前 Scope 内的正式 Finding，在当前 Review Target 被接
 
 在冻结范围涉及设计或交付时，核对额外功能、抽象与异常分支的实际依据，核对是否擅自收紧产品权限或用中间状态冒充实际生效。对本次新增或收紧的限制，按[需求与追溯规则第 7 节](REQUIREMENTS_AND_TRACEABILITY.md#7-建立完整需求追溯关系)核对依据和目标环境。擅加的限制导致目标用户在已批准的适用条件下无法完成约定功能，应作为 Finding。
 
+涉及架构实质变化或重大 ADR 时，按[架构与详细设计规则第 8.2 节](ARCHITECTURE_AND_DESIGN.md#82-轻量架构权衡分析atam)独立核验适用的架构驱动因素、敏感点、权衡点、风险与证据。在当前冻结范围内核对[第 12.2.1 节](ARCHITECTURE_AND_DESIGN.md#1221-最小必要产品拦截minimum-necessary-blocking)的允许路径、必要拒绝及理由：既不能漏过真实风险，也不能为避免假想风险要求增加无依据的硬拦截。对确认的缺陷、遗漏或不可接受风险按本节既有 Finding 标准判定；未经批准的偏好不成为关闭条件。
+
 只有能指出违反的接受条件及实质后果时才形成 Finding。Reviewer 不得把个人偏好的保护方案写成强制关闭条件。单纯的改进建议记为 Advisory，不扩大评审范围。
 
 正式 Finding 是当前 Scope 内可验证的缺陷、遗漏、矛盾、不可验证性、证据不足、不可接受风险或其他实质阻断，导致 Review Target 无法满足适用的 Current Truth、已批准需求、Acceptance Criteria / Threshold、Gate、安全或合规要求、Traceability、已批准架构/接口/设计约束或工程治理要求。Finding 必须同时说明与当前 Task/Change 的关系、判定依据以及为什么不关闭就不能接受当前 Target。
