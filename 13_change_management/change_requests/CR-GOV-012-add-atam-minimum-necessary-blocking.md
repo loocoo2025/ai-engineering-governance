@@ -1,6 +1,6 @@
 # CR-GOV-012 架构设计/权衡方法与最小必要产品拦截
 
-状态：本地候选，待精确 Target 冻结和独立 C04；未发布或采用至下游项目。
+状态：独立 C04 PASS；v0.3.2 正式发布准备。下游项目未自动采用。
 来源：v0.3.1 / f0db92e146a3905c0602d78690aab787b3eb8084。
 需求来源：2026-12-25 项目负责人同意引入 ADD、ATAM，并指出交付产品过度设置拦截导致正常客户难以操作。
 
@@ -26,3 +26,9 @@
 ## 范围与发布边界
 
 本次仅改动既有工程规则、C02/C04 Role Brief、NFR/ADR/架构评审模板、未发布变更日志和本变更记录。冻结候选前确认范围、差异、引用与现有保护无回退。按照 PROJECT_ASSURANCE_CADENCE_POLICY 第 5 节，本次实质性治理更新需独立增量 C04；自检不替代 C04。正式发布时须更新版本身份、升级 Manifest（明确纳入本次新增变化路径，尤其 NFR 与 ADR 模板）、发布说明和索引，经精确授权后再发布，不将候选作为已发布稳定版传播。下游项目单独采用并保护项目事实。
+
+## 正式评审与发布记录
+
+独立 [C04-GOV-012](../../05_reviews/C04-GOV-012-add-atam-minimum-necessary-blocking-incremental.md) 针对候选 dbbaf41765d1c98a36b9bd61da96409daa8e2fec，PASS，0 Open Finding，5 个 LOCKED Invariant、22 项 Guard 通过。归档 Markdown 与返回正文一致（LF、一个末尾换行，保留原有 Markdown 硬换行），SHA-256：25232c3125a8a6a92f7ae4dff626acd4aa73e3ac4e7f5fa9960f530ffc1aaaa8。
+
+负责人在 2026-12-25 明确批准正式发布 GitHub、Gitee 以及同步 Gitea。正式发布差异仅包括版本标识、Manifest、变更及评审记录、发布说明和索引；已审规则与模板正文不改变。发布不替代各下游项目采用决定。

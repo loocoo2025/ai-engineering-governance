@@ -1,6 +1,6 @@
 schema_version: "1.1"
-framework_version: "v0.3.1"
-change_id: "CR-GOV-011"
+framework_version: "v0.3.2"
+change_id: "CR-GOV-012"
 source_compatibility:
   supported_known_versions:
     - "v0.1.0"
@@ -20,6 +20,7 @@ source_compatibility:
     - "v0.2.2"
     - "v0.2.3"
     - "v0.3.0"
+    - "v0.3.1"
   unknown_legacy: "BLOCK_AND_REQUEST_EXACT_SOURCE_IDENTIFICATION"
 
 upgrade_strategy:
@@ -81,6 +82,8 @@ delta_path_scope:
     - "09_quality/traceability/validate_traceability.py"
     - "09_quality/traceability/test_validate_traceability.py"
     - "01_product_requirements/acceptance_criteria.md"
+    - "02_system_requirements/nonfunctional_requirements.md"
+    - "03_architecture/architecture_decisions/ADR_TEMPLATE.md"
     - "04_design/interface_design/INTERFACE_DESIGN_TEMPLATE.md"
   public_adoption_docs:
     - "README.md"
@@ -96,6 +99,9 @@ delta_path_scope:
     - "docs/profiles/PLC_ENGINEERING_PROFILE.md"
     - "docs/profiles/MCU_ENGINEERING_PROFILE.md"
   change_control_records:
+    - "05_reviews/C04-GOV-012-add-atam-minimum-necessary-blocking-incremental.md"
+    - "13_change_management/change_requests/CR-GOV-012-add-atam-minimum-necessary-blocking.md"
+    - "13_change_management/release_notes/RELEASE_NOTES_v0.3.2.md"
     - "05_reviews/C04-GOV-011-v0.3.1-incremental.md"
     - "13_change_management/change_requests/CR-GOV-011-v0.3.1-product-constraints.md"
     - "13_change_management/release_notes/RELEASE_NOTES_v0.3.1.md"
@@ -116,6 +122,10 @@ delta_path_scope:
   unchanged_product_content_must_not_be_read_or_modified_by_default: true
 
 semantic_changes:
+  - id: "GOV-ARCHITECTURE-METHODS-001"
+    summary: "Use risk-proportionate ADD for new or materially changed architecture and important ADRs, with lightweight ATAM for applicable tradeoffs. Reuse approved requirement scenarios, decisions, interfaces, independent C04 and evidence; no new gate or retrospective redesign."
+  - id: "GOV-MINIMUM-BLOCKING-001"
+    summary: "Preserve approved legitimate operations using the least restrictive effective response. Distinguish allow, warning, recovery/defer, confirmation and required blocking; preserve necessary security, permissions, compliance and integrity. Verify both permitted effects and required denials."
   - id: "GOV-PRODUCT-CONSTRAINTS-001"
     summary: "Trace new or tighter product restrictions to approved decisions or applicable mandatory requirements. Distinguish verified technical limits from proposals and assumptions. Verify permitted and prohibited operations under the intended conditions."
   - id: "GOV-PROPORTIONAL-WORK-001"
@@ -173,10 +183,10 @@ semantic_changes:
 
 required_migration_actions:
   - "Update all directly affected C04 role, prompt and session references together; do not leave old unconditional S0/S1 stopping instructions active."
-  - "Resolve the stable v0.3.1 tag to its exact commit and verify the release identity before applying the cumulative delta."
-  - "Require incremental formal C04 for adoption because restriction traceability, review and acceptance rules change. Keep the existing mandatory assurance triggers and apply additional project requirements."
+  - "Resolve the stable v0.3.2 tag to its exact commit and verify the release identity before applying the cumulative delta."
+  - "Require incremental formal C04 for adoption because architecture design, tradeoff analysis, product restriction and acceptance rules change. Keep the existing mandatory assurance triggers and apply additional project requirements."
   - "Apply actions only to affected paths and semantics in the cumulative diff. Leave existing authorization history, active write bindings, project-specific checks and mandatory thresholds intact."
-  - "Merge only applicable PRD, acceptance and interface template guidance. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."
+  - "Merge only applicable PRD, NFR, ADR, acceptance, architecture review and interface template guidance. Preserve project-owned requirements, acceptance criteria, thresholds, interface definitions, local customizations, and existing evidence. Never overwrite an instantiated product document with upstream placeholders."
   - "Ship PLC/MCU profile attachments without automatically adopting them or adding project startup routes. Preserve existing locally customized profiles and adoption decisions; use a three-way merge or owner determination for same-path conflicts."
   - "Keep an existing project MULTI_AGENT_MODE selection; if absent, treat it as OFF. Enable AUTO_DELEGATE only on explicit owner selection."
   - "Deduplicate only current dynamic fact copies touched by the delta; preserve their values, original owners and historical snapshots."
