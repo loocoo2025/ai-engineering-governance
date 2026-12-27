@@ -1,6 +1,6 @@
 # 模板文件索引
 
-预建文件数：267
+预建文件数：272
 
 ```text
 .gitignore
@@ -134,6 +134,8 @@
 08_tests/system/README.md
 08_tests/test_data/README.md
 08_tests/unit/README.md
+09_quality/apls/test_verify_apls.py
+09_quality/apls/verify_apls.py
 09_quality/authorization/prepare_authorizations.py
 09_quality/authorization/test_prepare_authorizations.py
 09_quality/coverage/README.md
