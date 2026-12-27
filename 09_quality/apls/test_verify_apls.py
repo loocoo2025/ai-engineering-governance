@@ -87,13 +87,33 @@ class LocalCallerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             caller.check_report(self.req, report, 0)
 
+    def test_contradictory_rule_evidence_is_not_a_violation(self):
+        for verdict in ("符合", "相反"):
+            report = self.report()
+            report["status"] = caller.FAIL
+            report["checks"]["A"].update(verdict=verdict, status=caller.FAIL)
+            with self.subTest(verdict=verdict), self.assertRaises(ValueError):
+                caller.check_report(self.req, report, 1)
+
+        self.req.update(operation="implementation", requires=["rules", "implementation", "local-v2"])
+        report = self.report()
+        report["status"] = caller.FAIL
+        report["checks"]["A"].update(status=caller.FAIL, rule_status=caller.FAIL,
+                                     implementation=dict(status=caller.UNKNOWN, detail="未执行"))
+        with self.assertRaises(ValueError):
+            caller.check_report(self.req, report, 1, "local-v2", True)
+
     def test_pending_and_violation_remain_distinct(self):
-        for verdict, status in (("相反", caller.FAIL), ("待确认", caller.PENDING)):
+        for verdict, candidate, status in (
+            ("相反", "必须", caller.FAIL), ("遗漏", "未规定", caller.FAIL),
+            ("冲突", "同时要求与禁止", caller.FAIL), ("待确认", "必须", caller.PENDING),
+            ("依据缺失、已失效或已变动，需复核", "禁止", caller.PENDING),
+        ):
             report = self.report()
             report["status"] = status
             item = report["checks"]["A"]
-            item.update(verdict=verdict, candidate="必须", status=status)
-            if status == caller.PENDING:
+            item.update(verdict=verdict, candidate=candidate, status=status)
+            if verdict == "待确认":
                 item["case"]["预期"] = "待确认"
             caller.check_report(self.req, report, caller.EXIT[status])
 
@@ -117,6 +137,11 @@ class LocalCallerTest(unittest.TestCase):
             bad = dict(report, observation=dict(report["observation"], **change))
             with self.subTest(change=change), self.assertRaises(ValueError):
                 caller.check_report(self.req, bad, 0, binding, True)
+
+        # A matching rule can still have a failing implementation.
+        report["status"] = caller.FAIL
+        report["checks"]["A"].update(status=caller.FAIL, implementation=dict(status=caller.FAIL, detail="mismatch"))
+        caller.check_report(self.req, report, 1, binding, True)
 
     def test_incompatible_or_ambiguous_binding_is_not_accepted(self):
         self.req.update(operation="implementation", requires=["rules", "implementation", "new"])

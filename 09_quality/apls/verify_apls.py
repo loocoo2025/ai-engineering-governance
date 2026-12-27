@@ -172,6 +172,13 @@ def check_report(req, report, code, binding=None, declared=False):
             require(item["verdict"] == "符合" and case["预期"] in ("必须", "禁止")
                     and names([case["依据"]]) and re.fullmatch("[0-9a-f]{64}", case["决定摘要"])
                     and item["candidate"] == case["预期"] and names(item["rule_ids"]), "缺少符合预期的规则")
+        elif rule == FAIL:
+            # The v1 rule verdict is independent of any adapter's implementation result.
+            opposite = {"必须": "禁止", "禁止": "必须"}
+            expected = case["预期"]
+            require(expected in opposite and (item["verdict"], item["candidate"]) in (
+                ("相反", opposite[expected]), ("遗漏", "未规定"), ("冲突", "同时要求与禁止"),
+            ), "规则判词、候选与预期不能支持违反结论")
         if implementation:
             result = item["implementation"]
             require(result["status"] in EXIT and isinstance(result["detail"], str) and result["detail"]
