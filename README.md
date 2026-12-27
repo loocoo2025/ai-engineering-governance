@@ -24,7 +24,7 @@ AI Agent 擅长连续工作数小时，而软件项目往往持续数月。长�
 
 框架服务于项目负责人，而不是取代负责人。人类可以在执行中及时纠正 AI 的过度读取、检查和可选流程；除关键安全、权限、不可逆操作与正式 Gate 边界外，不要求机械执行每一项可选控制。
 
-当前已发布基线：**v0.3.2**
+当前已发布基线：**v0.4.0**
 
 官方发布地址（机器可读权威值由 `FRAMEWORK_UPDATE_CONFIG.yaml` 维护）：
 
@@ -136,6 +136,7 @@ Lite 是一种采用方式，不是第二套治理事实来源。项目可以从
 - `00_project/governance/modules/` — Startup、Engineering 和 Session 的 Domain INDEX 与原子规则。
 - `AI_ENGINEERING_RULES_V2.md`、`AI_CONVERSATION_ORCHESTRATION_RULES.md` — 旧路径和旧章节号的兼容入口。
 - `00_project/governance/integrations/apls/` — 可选 APLS C02 Design Allocation 规则。
+- [`09_quality/apls/verify_apls.py`](09_quality/apls/verify_apls.py) — 可选本地核对入口，需另行提供受信的 v1 工具，核对实现时另需匹配的适配器。使用说明见 [APLS 集成规则 §7.1](00_project/governance/integrations/apls/APLS_DESIGN_ALLOCATION_POLICY.md)。
 - `optional/apls/` — 默认禁用的 APLS 说明书、Schema 和参考编译器固定快照；上游项目见 [loocoo2025/apls-language](https://github.com/loocoo2025/apls-language)。
 - `00_project/governance/ROLE_INTERACTION_EXECUTION_POLICY.md` — 岗位、知识、交互、授权、审核/裁定运行线和执行保障模式。
 - `00_project/governance/GOVERNANCE_EXECUTION_CONTRACTS.yaml` — 可供工具消费的治理合同字段和枚举。
