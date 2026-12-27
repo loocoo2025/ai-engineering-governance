@@ -142,8 +142,8 @@ DOCUMENT_BASED
 
 APLS_ENABLED
 → C02 加载 integrations/apls/INDEX.yaml
-→ 按 INDEX 只读取 `optional/apls/` 中当前语法问题需要的说明章节
-→ 需要机械验证时才构建或运行内置编译器
+→ 按 INDEX 只查项目选定版本的相关说明，使用内置快照时查 `optional/apls/`
+→ 需要机械验证时才构建或运行对应版本的工具
 → 先完成 Design Allocation
 → 再形成 APLS / Detailed Design / Algorithm Spec / Target Profile
 ```

@@ -3,6 +3,7 @@ integration_id: "APLS"
 owner: "00_project/governance/integrations/apls/INDEX.yaml"
 
 official_source:
+  scope: "BUNDLED_SNAPSHOT_ONLY"
   repository_url: "https://github.com/loocoo2025/apls-language"
   supported_release: "v0.1.0"
   exact_release_commit: "fd8b59536fcdfdff2f3b199b882c15d97edb1993"
@@ -28,13 +29,15 @@ selection_policy:
   strategy: "FIRST_SUFFICIENT_MATCH"
   stop_when_current_question_is_answered: true
   read_full_bundle_by_default: false
-  start_at: "optional/apls/README.md"
+  start_at: "00_project/governance/integrations/apls/APLS_DESIGN_ALLOCATION_POLICY.md"
+  reference_by_source:
+    bundled_snapshot: "optional/apls/README.md"
+    external_tool: "PROJECT_SELECTED_VERSION_DOCUMENTATION"
 
 role_routes:
   C02:
     must_read:
       - "00_project/governance/integrations/apls/APLS_DESIGN_ALLOCATION_POLICY.md"
-      - "optional/apls/README.md"
     trigger: "APLS_ENABLED"
   C03:
     consume: "FROZEN_APLS_SOURCE_AND_VERIFIED_IR_PLUS_APPROVED_DESIGN"

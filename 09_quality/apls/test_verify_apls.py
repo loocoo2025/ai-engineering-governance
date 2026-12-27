@@ -97,28 +97,69 @@ class LocalCallerTest(unittest.TestCase):
                 item["case"]["预期"] = "待确认"
             caller.check_report(self.req, report, caller.EXIT[status])
 
+    def test_adapter_declared_by_locked_tool(self):
+        self.req.update(operation="implementation", requires=["rules", "implementation", "local-v2"])
+        self.req["inputs"]["target"] = "e" * 64
+        spec = {"source": "governance-index-md-v1", "evidence": "records-v1"}
+        lock = {"adapters": {"local-v2": spec, "other": spec}}
+        binding = caller.select_binding(self.req, lock)
+        self.assertEqual(binding, "local-v2")
+        report = self.report()
+        report["checks"]["A"].update(rule_status=caller.OK,
+                                      implementation=dict(status=caller.OK, detail="readback"))
+        records = {"A": {"readback": 7}}
+        report["observation"] = dict(binding=binding, run_id="R1", attempt=1,
+                                     target_sha256="e" * 64, records=records,
+                                     sha256=caller.digest(caller.encode(records)))
+        caller.check_report(self.req, report, 0, binding, True)
+        for change in ({"binding": "other"}, {"target_sha256": "0" * 64}, {"sha256": "0" * 64},
+                       {"records": {"A": {}}, "sha256": caller.digest(caller.encode({"A": {}}))}):
+            bad = dict(report, observation=dict(report["observation"], **change))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                caller.check_report(self.req, bad, 0, binding, True)
+
+    def test_incompatible_or_ambiguous_binding_is_not_accepted(self):
+        self.req.update(operation="implementation", requires=["rules", "implementation", "new"])
+        self.req["inputs"]["target"] = "e" * 64
+        spec = {"source": "governance-index-md-v1", "evidence": "records-v1"}
+        for adapters in ({}, {"new": dict(spec, source="other")}, {"new": dict(spec, evidence="future")}):
+            with self.subTest(adapters=adapters), self.assertRaises(ValueError):
+                caller.select_binding(self.req, {"adapters": adapters})
+        lock = {"adapters": {"new": spec, "other": spec}}
+        for op, caps in (("rules", ["new"]), ("implementation", ["implementation"]),
+                         ("implementation", ["implementation", "new", "other"])):
+            req = dict(self.req, operation=op, requires=["rules"] + caps)
+            with self.subTest(operation=op, requires=caps), self.assertRaises(ValueError):
+                caller.select_binding(req, lock)
+
     def test_implementation_requires_complete_bound_observations(self):
         self.req.update(operation="implementation", project_id="ai-engineering-governance",
                         suite="trace", checks=["T1", "T2", "T3"],
-                        requires=["rules", "implementation", caller.TRACE])
+                        requires=["rules", "implementation", caller.LEGACY_TRACE])
         self.req["decision_source"]["format"] = "governance-trace-cr-v1"
         self.req["inputs"].update(target="c" * 64, norm="d" * 64)
         caller.check_request(self.req)
+        binding = caller.select_binding(self.req, {"contract": 1})
+        self.assertEqual(binding, caller.LEGACY_TRACE)
+        with self.assertRaises(ValueError):
+            caller.select_binding(self.req, {"contract": 1, "adapters": {}})
+        with self.assertRaises(ValueError):
+            caller.select_binding(dict(self.req, inputs={"target": "c" * 64}), {"contract": 1})
         report = self.report()
         for item in report["checks"].values():
             item.update(rule_status=caller.OK, implementation=dict(status=caller.OK, detail="observed"))
         with self.assertRaises((ValueError, KeyError)):
-            caller.check_report(self.req, report, 0)
+            caller.check_report(self.req, report, 0, binding)
         records = {k: {"requirements": "", "matrix": "", "exit": 1, "stdout": "RESULT: FAIL",
                        "stderr": ""} for k in self.req["checks"]}
         records["T3"].update({"exit": 0, "stdout": "RESULT: PASS"})
-        report["observation"] = dict(binding=caller.TRACE, run_id="R1", attempt=1,
+        report["observation"] = dict(binding=binding, run_id="R1", attempt=1,
                                      target_sha256=self.req["inputs"]["target"], records=records,
                                      sha256=caller.digest(caller.encode(records)))
-        caller.check_report(self.req, report, 0)
+        caller.check_report(self.req, report, 0, binding)
         records.pop("T3")
         with self.assertRaises(ValueError):
-            caller.check_report(self.req, report, 0)
+            caller.check_report(self.req, report, 0, binding)
 
 
 if __name__ == "__main__":

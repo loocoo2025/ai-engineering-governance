@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 OK, FAIL, UNKNOWN, PENDING = "符合要求", "违反要求", "证据不足", "需求尚未确认"
 EXIT = {OK: 0, FAIL: 1, UNKNOWN: 2, PENDING: 3}
-TRACE = "traceability-v0.3.2"
+LEGACY_TRACE = "traceability-v0.3.2"
 ENTRY = "apls_rules.py"
 
 
@@ -68,14 +68,37 @@ def check_request(req):
     inputs = req["inputs"]
     require(isinstance(inputs, dict) and {"manifest", "cases", "rules", "decisions"} <= inputs.keys()
             and all(re.fullmatch("[0-9a-f]{64}", v) for v in inputs.values()), "输入快照不完整")
+    require(req["operation"] in ("rules", "implementation"), "不支持的核对操作")
+
+
+def legacy_binding(req):
+    """Only the original trace pilot had a known implementation contract before adapters."""
     if req["operation"] == "implementation":
         require(req["decision_source"]["format"] == "governance-trace-cr-v1" and
                 req["project_id"] == "ai-engineering-governance" and req["suite"] == "trace" and
-                req["checks"] == ["T1", "T2", "T3"] and {"target", "norm"} <= inputs.keys() and
-                {"implementation", TRACE} <= set(req["requires"]), "实现验证超出已支持的试点")
-    else:
-        require(req["operation"] == "rules" and not {"implementation", TRACE}.intersection(req["requires"]),
-                "不支持的核对操作")
+                req["checks"] == ["T1", "T2", "T3"] and {"target", "norm"} <= req["inputs"].keys() and
+                {"implementation", LEGACY_TRACE} <= set(req["requires"]), "旧锁仅支持原追溯试点")
+        return LEGACY_TRACE
+    require(not {"implementation", LEGACY_TRACE}.intersection(req["requires"]), "规则请求混入实现绑定")
+
+
+def select_binding(req, lock):
+    if "adapters" not in lock:
+        return legacy_binding(req)
+    adapters = lock["adapters"]
+    require(isinstance(adapters, dict), "适配器声明错误")
+    selected = set(req["requires"]).intersection(adapters)
+    if req["operation"] == "rules":
+        require(not selected and "implementation" not in req["requires"], "规则请求混入实现绑定")
+        return None
+    require(len(selected) == 1 and "implementation" in req["requires"], "实现绑定缺失或不唯一")
+    name = selected.pop()
+    spec = adapters[name]
+    source = req["decision_source"]["format"]
+    require(name not in ("rules", "implementation", source) and isinstance(spec, dict)
+            and spec.get("source") == source and spec.get("evidence") == "records-v1"
+            and "target" in req["inputs"], "适配器来源、证据协议或目标不符")
+    return name
 
 
 def run_tool(args, req, work):
@@ -85,6 +108,7 @@ def run_tool(args, req, work):
             lock["tool"] == "apls-rules/1" and names(lock["capabilities"]) and
             set(req["requires"] + [req["decision_source"]["format"]]) <= set(lock["capabilities"]),
             "工具版本或能力不匹配")
+    binding = select_binding(req, lock)
     compiler = args.apls.resolve(strict=True)
     verified_bytes(compiler, lock["compiler"])
     require(args.tool.name == ENTRY and ENTRY in lock["files"], "未锁定 APLS 入口")
@@ -93,20 +117,26 @@ def run_tool(args, req, work):
         (work / name).write_bytes(verified_bytes(args.tool.with_name(name), expected))
     request = work / "request.json"
     request.write_bytes(encode(req))
-    return subprocess.run(
+    result = subprocess.run(
         [sys.executable, "-E", "-S", "-B", str(work / ENTRY), "verify",
          "--request", str(request), "--apls", str(compiler)],
         cwd=work, capture_output=True, check=False,
     )
+    return result, binding, "adapters" in lock
 
 
-def check_observation(req, report):
+def check_observation(req, report, binding, declared):
     obs = report["observation"]
     records = obs["records"]
-    require(obs["binding"] == TRACE and obs["target_sha256"] == req["inputs"]["target"]
+    require(obs["binding"] == binding and obs["target_sha256"] == req["inputs"]["target"]
             and obs["run_id"] == req["run_id"] and type(obs["attempt"]) is int and obs["attempt"] == 1
-            and set(records) == set(req["checks"]) and obs["sha256"] == digest(encode(records)),
+            and isinstance(records, dict) and set(records) == set(req["checks"])
+            and obs["sha256"] == digest(encode(records)),
             "实现观察与目标、运行或记录摘要不符")
+    if declared:
+        # The locked adapter replays its own domain-specific evidence.
+        require(all(isinstance(row, dict) and row for row in records.values()), "缺少逐项原始证据")
+        return
     for key, row in records.items():
         require(type(row["exit"]) is int and
                 all(isinstance(row[k], str) for k in ("requirements", "matrix", "stdout", "stderr")),
@@ -116,7 +146,7 @@ def check_observation(req, report):
                     "实现执行异常或缺少输出，无法支持符合结论")
 
 
-def check_report(req, report, code):
+def check_report(req, report, code, binding=None, declared=False):
     require(type(report["contract"]) is int and report["contract"] == 1 and
             report["request_sha256"] == digest(encode(req)), "报告与本次请求不匹配")
     if "error" in report:
@@ -128,9 +158,10 @@ def check_report(req, report, code):
     checks = report["checks"]
     require(isinstance(checks, dict) and set(checks) == set(req["checks"]), "报告检查项不完整或多余")
     implementation = req["operation"] == "implementation"
+    require(binding in req["requires"] if implementation else binding is None, "报告缺少请求指定的绑定或操作不符")
     observed = implementation and all(item["rule_status"] == OK for item in checks.values())
     if observed:
-        check_observation(req, report)
+        check_observation(req, report, binding, declared)
     else:
         require("observation" not in report, "未请求或不应执行实现验证")
     for key, item in checks.items():
@@ -165,9 +196,9 @@ def main():
         req = parse(verified_bytes(args.request, args.request_sha256))
         check_request(req)
         with TemporaryDirectory(prefix="apls-caller-") as folder:
-            result = run_tool(args, req, Path(folder).resolve())
+            result, binding, declared = run_tool(args, req, Path(folder).resolve())
         report = parse(result.stdout)
-        check_report(req, report, result.returncode)
+        check_report(req, report, result.returncode, binding, declared)
         output = encode(report)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         report = {"contract": 1, "status": UNKNOWN, "error": str(exc)}
